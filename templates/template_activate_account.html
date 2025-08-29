@@ -1,0 +1,13 @@
+{% autoescape off %}
+Hallo {{ user }},
+
+Bitte klicken Sie auf den folgenden Link, um Ihre Registrierung am {{ termin }} zu bestätigen:
+
+
+{{ protocol }}://{{ domain }}{% url 'activate' uidb64=uid token=token %}
+
+Mit freundlichen Grüßen,
+Ihr Team
+
+{% endautoescape %}
+

@@ -1,0 +1,277 @@
+:root {
+  --calender-cell-size:50px
+}
+
+#header {
+  color:#e00327
+}
+#summary-box {
+  border-left:1px solid #d4d4d5
+}
+#open-overview {
+  display:none
+}
+h4.ui.dividing.header {
+  padding:8px 16px
+}
+button.ui.left.labeled.icon.button,
+a.ui.left.labeled.icon.button {
+  float:left
+}
+#navi_bottom {
+  text-align:right;
+  position:absolute;
+  bottom:1em;
+  width:96%
+}
+.eleven.wide.column {
+  padding:0 0 5.5% !important
+}
+.ui.dividing.header {
+  margin-bottom:0
+}
+#appointment_holder,
+.prev-#appointment_holder {
+  top:0;
+  left:0;
+  width:100%;
+  height:100%
+}
+#appointment_holder #calendar,
+.prev-#appointment_holder #calendar {
+  max-width:550px;
+  width:100%;
+  margin:0 auto 2em;
+  -webkit-user-select:none;
+  user-select:none
+}
+ .day,
+ .day {
+  width:14.28%;
+  height:56px;
+  text-align:center;
+  float:left;
+  padding:0.5em 0;
+  font-size:20px;
+  position:relative;
+  box-shadow:0 0 1px #bbb inset;
+  line-height:36px
+}
+#appointment_holder #calendar #weekdays .day {
+  background:#fbfcfd
+}
+#monthSelector {
+  width: 100%;
+  height: 64px;
+  text-align: center;
+  margin-top: 12px;
+}
+.monthAndYear {
+text-align: center; /* توسيط النص */
+position: fixed; /* تثبيت العنصر */
+top: 50%; /* الجزء العلوي للعنصر يكون في منتصف الشاشة */
+left: 50%; /* الجزء الأيسر للعنصر يكون في منتصف الشاشة */
+transform: translate(-50%, -50%); /* تحريك العنصر نصف عرضه ونصف ارتفاعه للخلف، مما يوضعه في منتصف الشاشة */
+}
+
+
+
+#prevMonth,
+#nextMonth {
+  display: inline-block;
+  background: #fbfcfd;
+  font-weight: bold;
+  font-size: 1.5em;
+  width: 48px;
+  height: 48px;
+  line-height: 44px;
+  text-align: center;
+  box-shadow: 0 0 3px #666;
+  border-radius: 50%;
+  margin-bottom: 8px;
+}
+
+#nextMonth {
+  float: right;
+}
+
+#prevMonth:hover,
+#nextMonth:hover {
+  cursor: pointer;
+}
+
+#currMonth {
+  display: inline-block;
+  width: auto; /* أزل تحديد العرض */
+  margin: 0 auto;
+  text-align: center;
+  font-size: 20px;
+  font-weight: bold;
+  padding-top: 12px;
+}
+
+
+
+#Terminwunsch {
+  display:inline-block;
+  width:64%;
+  margin:0 auto;
+  text-align:center;
+  font-size:20px;
+  font-weight:bold;
+  padding-top:12px
+}
+.day.slots {
+  background:#4b5664;
+  color:#fff;
+  text-shadow:1px 1px 1px #000;
+  cursor:pointer
+}
+footer {
+  text-align:center
+}
+footer a {
+  font-size:16px
+}
+.add-three {
+  display:block;
+  border-radius:5px;
+  text-align:center;
+  background:#fff;
+  box-shadow:0 0 3px #666;
+  display:block!important;
+  height:56px;
+  line-height:56px;
+  font-size:16px;
+  color:#000
+}
+.smart-date {
+  
+  width:128px;
+  height:96px;
+  font-size:16px;
+  line-height:16px;
+  border-radius:15px;
+  padding:16px;
+  margin:8px;
+  
+  color:#000;
+  box-shadow:0 0 0 1px #555;
+  
+}
+
+
+.smart-date-list {
+  display:none;
+  position:absolute;
+  background:#fff;
+  width:95%;
+  padding:16px 24px;
+  top:55px;
+  box-shadow:0 0 15px #000;
+  border-radius:5px;
+  z-index:99;
+  margin:0 0 55px
+}
+.smart-date-list a.primary {
+  margin:3px!important;
+  background:#fff !important;
+  color:#000 !important;
+  border-radius:5px!important;
+  box-shadow:0 0 0 1px #555 !important
+}
+.smart-date-list a:hover {
+  color:#fff !important;
+  background:#4b5664 !important
+}
+.smart-date-list-close {
+  width:15%;
+  height:40px;
+  background:#fff !important;
+  color:#000 !important;
+  border-radius:5px!important;
+  border:1px solid #999 !important;
+  float:right;
+  margin:0!important
+}
+
+
+.smart-date-list-hour {
+  font-weight:bold;
+  display:block;
+  margin-top:8px
+}
+
+
+
+
+  .smart-date-list a.primary {
+    padding:14px
+  }
+  
+
+
+  .calendar {
+
+    display: flex;
+  
+    flex-direction: column;
+  
+    width: 300px;
+  
+    border: 1px solid #ccc;
+  
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  
+  }
+  
+  
+  .weekdays {
+  
+    display: flex;
+  
+    background-color: #f2f2f2;
+  
+    padding: 5px 0;
+  
+  }
+  
+  
+  .weekdays div {
+  
+    flex: 1;
+  
+    text-align: center;
+  
+  }
+  
+  
+  .days {
+  
+    width:14.28%;
+    height:56px;
+    text-align:center;
+    float:left;
+    padding:0.5em 0;
+    font-size:20px;
+    position:relative;
+    box-shadow:0 0 1px #bbb inset;
+    line-height:36px
+  }
+  
+  
+  .day div {
+  
+    flex: 1 0 14.28%;
+  
+    margin-bottom: 5px;
+  
+    text-align: center;
+  
+    border-radius: 50%;
+  
+    padding: 5px;
+  
+    box-sizing: border-box;
+  
+  }

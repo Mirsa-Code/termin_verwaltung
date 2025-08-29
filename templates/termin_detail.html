@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termin Anfrage</title>
+   
+      
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+<h1>{{ termin.titel }}</h1>
+<p>{{ termin.beschreibung }}</p>
+<p>{{ termin.datum }}</p>
+
+<h2>الرسائل:</h2>
+<ul>
+{% for nachricht in nachrichten %}
+    <li>{{ nachricht.text }}</li>
+{% endfor %}
+</ul>
+
+<a href="{% url 'sende_nachricht' termin_id=termin.id %}">إرسال رسالة</a>
+</body>

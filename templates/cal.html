@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+{% if messages %}
+    {% for message in messages %}
+        {% if message.tags == 'success' %}
+            <div class="alert alert-success alert-dismissible" role="alert">
+                <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                {{ message|safe|escape }}
+            </div>
+        {% elif message.tags == 'error' %}
+            <div class="alert alert-danger alert-dismissible" role="alert">
+                <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                {{ message|safe|escape }}
+            </div>
+        {% elif message.tags == 'info' %}
+            <div class="alert alert-info alert-dismissible" role="alert">
+                <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                {{ message|safe|escape }}
+            </div>
+        {% elif message.tags == 'warning' %}
+            <div class="alert alert-warning alert-dismissible" role="alert">
+                <a href="#" class="close" data-dismiss="alert" aria-label="close">&times;</a>
+                {{ message|safe|escape }}
+            </div>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+ {% load static %}
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termin erstellen</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <link rel="stylesheet" href="{% static 'css/cal.css' %}">
+</head>
+<body>
+    <br>
+    <h2 class="monthAndYear">Termin Suchen </h2>
+   
+    <div id="appointment_holder">
+        <div id="calendar">
+            <div id="select"></div>
+            <div id="monthSelector">
+            <h2 id="monthAndYear"></h2>
+            
+            
+            <div id="currentDay"></div>
+                    <div id="monthSelector">
+                        <div id="prevMonth" onclick="previousMonth()">‹</div>
+                        <div id="currMonth"></div>
+                        <div id="nextMonth" onclick="nextMonth()">›</div>
+                    
+                    </div>
+                    
+                    <div id="weekdays">
+                        <div class="day">Mo</div>
+                        <div class="day">Di</div>
+                        <div class="day">Mi</div>
+                        <div class="day">Do</div>
+                        <div class="day">Fr</div>
+                        <div class="day">Sa</div>
+                        <div class="day">So</div>
+                    </div>
+                    <div id="calendarContainer">
+                        <div id="days"></div>
+                    </div>
+                    
+                    <div id="calendarview">
+                   
+                    </div>
+                    
+                    <!-- فاصل -->
+                    
+                    
+                    
+                    <div id="formContainer">
+                        <form method="post">
+                            {% csrf_token %}
+                            {{ form.as_p }}
+                            <button type="submit">Senden</button>
+                        </form>
+                    </div>
+                    
+                    
+                   
+                </div>
+            </div>
+        </div>
+     
+    </div>
+   
+    <!-- Einbinden der JavaScript-Datei -->
+    <script src="{% static 'js/cal.js' %}"></script>
+</body>
+</html>

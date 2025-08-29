@@ -1,0 +1,89 @@
+pip install virtualenv
+cd desktop
+virtualenv test
+python -m venv test2
+test\scripts\activate
+
+pip install django
+cd test
+django-admin startproject mein_project
+cd mein_project
+python manage.py runserver
+
+python manage.py migrate
+
+code .
+
+Scripts\activate 
+Scripts\deactivate 
+python manage.py startapp terminplaner
+python manage.py startapp pages 
+
+تفعيل التطبيق في ديجانكو
+
+mein_project=>settings.py Installed_APPS(
+'pages.apps.PagesConfig',
+'terminplaner.apps.TerminplanerConfig';
+)
+
+
+python manage.py makemigrations pages
+
+python manage.py migrate
+
+
+python manage.py createsuperuser
+
+
+
+static تعريف 
+URL
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('', include('pages.urls')),
+    
+] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
+
+
+
+sitting
+
+STATIC_ROOT  = os.path.join(BASE_DIR, 'static')
+STATIC_URL = '/static/'
+STATICFILES_DIR = [
+    os.path.join(BASE_DIR, 'termin_verwaltung/static'),
+    
+]
+
+python manage.py collectstatic
+
+تعريف static
+
+
+
+
+celery -A termin_verwaltung worker--loglevel=info
+
+celery -A termin_verwaltung beat --loglevel=info
+
+
+الفرق بين celery -A termin_verwaltung beat --loglevel=info و celery -A termin_verwaltung worker --loglevel=info هو في الغرض الرئيسي لكل منهما والوظيفة التي يقومان بها:
+
+    celery -A termin_verwaltung beat --loglevel=info:
+        يستخدم لتشغيل جدول المهام (Celery Beat).
+        يُستخدم لجدولة المهام وتنفيذها بانتظام وفقًا للجدول الزمني المحدد في تكوين Celery.
+        يتحكم في تنفيذ المهام الخلفية المحددة زمنيًا مثل إرسال رسائل البريد الإلكتروني بانتظام أو تنظيف قاعدة البيانات.
+
+    celery -A termin_verwaltung worker --loglevel=info:
+        يستخدم لتشغيل العمال (Celery Worker).
+        يتم استخدامه لتنفيذ المهام الخلفية التي تتم إرسالها إلى Celery والتي تتطلب معالجة.
+        يستخدم لمعالجة المهام الخلفية بشكل فعلي، مثل معالجة طلبات API الخلفية أو مهام المعالجة الدُفعية.
+
+بشكل عام، celery -A termin_verwaltung beat --loglevel=info يُستخدم لتنفيذ المهام المجدولة زمنيًا، في حين أن celery -A termin_verwaltung worker --loglevel=info يُستخدم لمعالجة المهام الخلفية العادية التي يتم إرسالها إلى Celery.
+
+
+
+
+python manage.py crontab add
+
